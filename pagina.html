@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPro Solutions - Consultoría de Automatización de Procesos B2B</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .process-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+            transform: translateX(-50%);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="fixed top-0 w-full bg-white shadow-sm z-50">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-cogs text-3xl text-purple-600"></i>
+                    <span class="text-2xl font-bold gradient-text">AutoPro Solutions</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#servicios" class="text-gray-700 hover:text-purple-600 transition">Servicios</a>
+                    <a href="#beneficios" class="text-gray-700 hover:text-purple-600 transition">Beneficios</a>
+                    <a href="#proceso" class="text-gray-700 hover:text-purple-600 transition">Proceso</a>
+                    <a href="#casos" class="text-gray-700 hover:text-purple-600 transition">Casos de Éxito</a>
+                    <a href="#contacto" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition">
+                        Contactar
+                    </a>
+                </div>
+                
+                <button class="md:hidden" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-2xl text-gray-700"></i>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-6 py-4 space-y-3">
+                <a href="#servicios" class="block text-gray-700 hover:text-purple-600">Servicios</a>
+                <a href="#beneficios" class="block text-gray-700 hover:text-purple-600">Beneficios</a>
+                <a href="#proceso" class="block text-gray-700 hover:text-purple-600">Proceso</a>
+                <a href="#casos" class="block text-gray-700 hover:text-purple-600">Casos de Éxito</a>
+                <a href="#contacto" class="block bg-purple-600 text-white px-6 py-2 rounded-lg text-center">
+                    Contactar
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-br from-purple-50 to-indigo-100">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h1 class="text-5xl md:text-6xl font-bold text-gray-800 mb-6">
+                        Transforma tu Negocio con <span class="gradient-text">Automatización Inteligente</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8">
+                        Optimiza tus procesos empresariales, reduce costos operativos y aumenta la productividad con nuestras soluciones de automatización B2B personalizadas.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="scrollToSection('contacto')" class="bg-purple-600 text-white px-8 py-4 rounded-lg hover:bg-purple-700 transition transform hover:scale-105">
+                            Solicitar Consulta Gratuita
+                        </button>
+                        <button onclick="scrollToSection('servicios')" class="border-2 border-purple-600 text-purple-600 px-8 py-4 rounded-lg hover:bg-purple-50 transition">
+                            Ver Servicios
+                        </button>
+                    </div>
+                    
+                    <div class="mt-12 flex items-center space-x-8">
+                        <div>
+                            <div class="text-3xl font-bold text-purple-600">200+</div>
+                            <div class="text-gray-600">Clientes Satisfechos</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-purple-600">85%</div>
+                            <div class="text-gray-600">Reducción de Tiempos</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-purple-600">24/7</div>
+                            <div class="text-gray-600">Soporte Continuo</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="float-animation">
+                        <img src="https://picsum.photos/seed/automation/600/400" alt="Automatización de Procesos" class="rounded-lg shadow-2xl">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-lg shadow-lg">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-chart-line text-3xl text-green-500"></i>
+                            <div>
+                                <div class="font-semibold">ROI Promedio</div>
+                                <div class="text-2xl font-bold text-green-500">+340%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Nuestros Servicios de Automatización</h2>
+                <p class="text-xl text-gray-600">Soluciones integrales para transformar tus operaciones empresariales</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-xl hover-lift fade-in">
+                    <div class="bg-purple-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-robot text-3xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">RPA - Automatización Robótica</h3>
+                    <p class="text-gray-600 mb-4">
+                        Implementamos robots de software para automatizar tareas repetitivas y manuales, liberando a tu equipo para actividades de mayor valor.
+                    </p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Procesamiento de facturas</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Gestión de datos</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Reportes automáticos</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl hover-lift fade-in">
+                    <div class="bg-indigo-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-brain text-3xl text-indigo-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Inteligencia Artificial</h3>
+                    <p class="text-gray-600 mb-4">
+                        Aplicamos IA para optimizar la toma de decisiones, predecir tendencias y automatizar procesos cognitivos complejos.
+                    </p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Análisis predictivo</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Procesamiento de lenguaje natural</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Reconocimiento de patrones</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl hover-lift fade-in">
+                    <div class="bg-purple-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-project-diagram text-3xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Integración de Sistemas</h3>
+                    <p class="text-gray-600 mb-4">
+                        Conectamos tus aplicaciones y sistemas existentes para crear flujos de trabajo sin fisuras y eficientes.
+                    </p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>API Management</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>ETL & Data Pipeline</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Microservicios</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section id="beneficios" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Beneficios de la Automatización</h2>
+                <p class="text-xl text-gray-600">Transforma tu negocio con resultados medibles</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-lg text-center hover-lift fade-in">
+                    <i class="fas fa-dollar-sign text-4xl text-green-500 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Reducción de Costos</h3>
+                    <p class="text-gray-600">Hasta 60% de ahorro en operaciones manuales</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg text-center hover-lift fade-in">
+                    <i class="fas fa-tachometer-alt text-4xl text-blue-500 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Mayor Eficiencia</h3>
+                    <p class="text-gray-600">Procesos 10x más rápidos y precisos</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg text-center hover-lift fade-in">
+                    <i class="fas fa-shield-alt text-4xl text-purple-500 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Cero Errores</h3>
+                    <p class="text-gray-600">Eliminación del error humano en tareas críticas</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg text-center hover-lift fade-in">
+                    <i class="fas fa-users text-4xl text-indigo-500 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Foco Estratégico</h3>
+                    <p class="text-gray-600">Tu equipo se concentra en innovación y crecimiento</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proceso -->
+    <section id="proceso" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Nuestro Proceso de Implementación</h2>
+                <p class="text-xl text-gray-600">Metodología probada para garantizar el éxito de tu automatización</p>
+            </div>
+            
+            <div class="relative max-w-4xl mx-auto">
+                <div class="process-line hidden md:block"></div>
+                
+                <div class="space-y-12">
+                    <div class="flex flex-col md:flex-row items-center fade-in">
+                        <div class="md:w-1/2 md:pr-8 md:text-right">
+                            <h3 class="text-2xl font-semibold mb-2">1. Diagnóstico y Análisis</h3>
+                            <p class="text-gray-600">Evaluamos tus procesos actuales, identificamos oportunidades de automatización y definimos KPIs claros.</p>
+                        </div>
+                        <div class="my-4 md:my-0 md:w-0 md:flex-shrink-0">
+                            <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                                1
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-8">
+                            <img src="https://picsum.photos/seed/diagnosis/300/200" alt="Diagnóstico" class="rounded-lg shadow-md">
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row-reverse items-center fade-in">
+                        <div class="md:w-1/2 md:pl-8">
+                            <h3 class="text-2xl font-semibold mb-2">2. Diseño y Planificación</h3>
+                            <p class="text-gray-600">Creamos un blueprint detallado de la solución, seleccionamos las tecnologías adecuadas y establecemos cronogramas.</p>
+                        </div>
+                        <div class="my-4 md:my-0 md:w-0 md:flex-shrink-0">
+                            <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                                2
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 md:pr-8">
+                            <img src="https://picsum.photos/seed/design/300/200" alt="Diseño" class="rounded-lg shadow-md">
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row items-center fade-in">
+                        <div class="md:w-1/2 md:pr-8 md:text-right">
+                            <h3 class="text-2xl font-semibold mb-2">3. Desarrollo e Implementación</h3>
+                            <p class="text-gray-600">Construimos la solución con metodologías ágiles, realizando pruebas continuas y ajustes en tiempo real.</p>
+                        </div>
+                        <div class="my-4 md:my-0 md:w-0 md:flex-shrink-0">
+                            <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                                3
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-8">
+                            <img src="https://picsum.photos/seed/development/300/200" alt="Desarrollo" class="rounded-lg shadow-md">
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row-reverse items-center fade-in">
+                        <div class="md:w-1/2 md:pl-8">
+                            <h3 class="text-2xl font-semibold mb-2">4. Monitoreo y Optimización</h3>
+                            <p class="text-gray-600">Implementamos dashboards de seguimiento, analizamos el rendimiento y optimizamos continuamente los procesos.</p>
+                        </div>
+                        <div class="my-4 md:my-0 md:w-0 md:flex-shrink-0">
+                            <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                                4
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 md:pr-8">
+                            <img src="https://picsum.photos/seed/monitoring/300/200" alt="Monitoreo" class="rounded-lg shadow-md">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Casos de Éxito -->
+    <section id="casos" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Casos de Éxito</h2>
+                <p class="text-xl text-gray-600">Descubre cómo hemos transformado negocios como el tuyo</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-lift fade-in">
+                    <img src="https://picsum.photos/seed/case1/400/250" alt="Caso 1" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="https://picsum.photos/seed/logo1/50/50" alt="Logo" class="w-12 h-12 rounded-full mr-3">
+                            <div>
+                                <h3 class="font-semibold">Financiera Global</h3>
+                                <p class="text-sm text-gray-600">Sector Bancario</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            "Automatizamos el procesamiento de 50,000 transacciones diarias, reduciendo el tiempo de procesamiento en 85%."
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-purple-600 font-semibold">ROI: 420%</span>
+                            <button class="text-purple-600 hover:text-purple-700">
+                                Leer más <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-lift fade-in">
+                    <img src="https://picsum.photos/seed/case2/400/250" alt="Caso 2" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="https://picsum.photos/seed/logo2/50/50" alt="Logo" class="w-12 h-12 rounded-full mr-3">
+                            <div>
+                                <h3 class="font-semibold">Logística Express</h3>
+                                <p class="text-sm text-gray-600">Sector Transporte</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            "Implementamos RPA en gestión de inventarios, logrando una reducción del 70% en errores de stock."
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-purple-600 font-semibold">ROI: 380%</span>
+                            <button class="text-purple-600 hover:text-purple-700">
+                                Leer más <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-lift fade-in">
+                    <img src="https://picsum.photos/seed/case3/400/250" alt="Caso 3" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="https://picsum.photos/seed/logo3/50/50" alt="Logo" class="w-12 h-12 rounded-full mr-3">
+                            <div>
+                                <h3 class="font-semibold">SaludPlus</h3>
+                                <p class="text-sm text-gray-600">Sector Salud</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            "Automatizamos la gestión de citas y facturación, mejorando la satisfacción del paciente en 90%."
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-purple-600 font-semibold">ROI: 290%</span>
+                            <button class="text-purple-600 hover:text-purple-700">
+                                Leer más <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-gradient-to-r from-purple-600 to-indigo-600">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold text-white mb-4 fade-in">
+                ¿Listo para Transformar tu Negocio?
+            </h2>
+            <p class="text-xl text-purple-100 mb-8 fade-in">
+                Agenda una consulta gratuita y descubre cómo la automatización puede revolucionar tus operaciones
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in">
+                <button onclick="scrollToSection('contacto')" class="bg-white text-purple-600 px-8 py-4 rounded-lg hover:bg-gray-100 transition transform hover:scale-105 font-semibold">
+                    Solicitar Consulta Gratuita
+                </button>
+                <button onclick="downloadBrochure()" class="border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-white hover:text-purple-600 transition font-semibold">
+                    Descargar Brochure
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12 fade-in">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Contacto</h2>
+                    <p class="text-xl text-gray-600">Hablemos sobre cómo podemos ayudarte a automatizar tus procesos</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="fade-in">
+                        <form onsubmit="handleSubmit(event)" class="space-y-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Nombre Completo</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-600 transition">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Email Corporativo</label>
+                                <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-600 transition">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Empresa</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-600 transition">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Teléfono</label>
+                                <input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-600 transition">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Mensaje</label>
+                                <textarea rows="4" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-600 transition resize-none"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-purple-600 text-white py-4 rounded-lg hover:bg-purple-700 transition transform hover:scale-105 font-semibold">
+                                Enviar Mensaje
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="fade-in">
+                        <div class="bg-gray-50 p-8 rounded-xl">
+                            <h3 class="text-2xl font-semibold mb-6">Información de Contacto</h3>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <i class="fas fa-map-marker-alt text-purple-600 text-xl mt-1 mr-4"></i>
+                                    <div>
+                                        <h4 class="font-semibold">Oficina Principal</h4>
+                                        <p class="text-gray-600">Av. Principal 1234, Piso 15<br>Centro Empresarial, Ciudad</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <i class="fas fa-phone text-purple-600 text-xl mt-1 mr-4"></i>
+                                    <div>
+                                        <h4 class="font-semibold">Teléfono</h4>
+                                        <p class="text-gray-600">+1 (555) 123-4567</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <i class="fas fa-envelope text-purple-600 text-xl mt-1 mr-4"></i>
+                                    <div>
+                                        <h4 class="font-semibold">Email</h4>
+                                        <p class="text-gray-600">contacto@autoprosolutions.com</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <i class="fas fa-clock text-purple-600 text-xl mt-1 mr-4"></i>
+                                    <div>
+                                        <h4 class="font-semibold">Horario de Atención</h4>
+                                        <p class="text-gray-600">Lunes a Viernes: 9:00 AM - 6:00 PM<br>Sábados: 9:00 AM - 1:00 PM</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8">
+                                <h4 class="font-semibold mb-4">Síguenos en Redes</h4>
+                                <div class="flex space-x-4">
+                                    <a href="#" class="w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center hover:bg-purple-700 transition">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center hover:bg-purple-700 transition">
+                                        <i class="fab fa-twitter"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center hover:bg-purple-700 transition">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center hover:bg-purple-700 transition">
+                                        <i class="fab fa-instagram"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-cogs text-3xl text-purple-400"></i>
+                        <span class="text-2xl font-bold">AutoPro Solutions</span>
+                    </div>
+                    <p class="text-gray-400">
+                        Líderes en consultoría de automatización de procesos B2B. Transformamos negocios con tecnología inteligente.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Servicios</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">RPA</a></li>
+                        <li><a href="#" class="hover:text-white transition">Inteligencia Artificial</a></li>
+                        <li><a href="#" class="hover:text-white transition">Integración de Sistemas</a></li>
+                        <li><a href="#" class="hover:text-white transition">Consultoría</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Empresa</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Sobre Nosotros</a></li>
+                        <li><a href="#" class="hover:text-white transition">Casos de Éxito</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition">Carreras</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Suscríbete para recibir las últimas noticias en automatización.</p>
+                    <form onsubmit="handleNewsletter(event)" class="flex">
+                        <input type="email" placeholder="Tu email" required class="bg-gray-800 px-4 py-2 rounded-l-lg flex-1 focus:outline-none focus:bg-gray-700">
+                        <button type="submit" class="bg-purple-600 px-4 py-2 rounded-r-lg hover:bg-purple-700 transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 AutoPro Solutions. Todos los derechos reservados. | 
+                    <a href="#" class="hover:text-white transition">Política de Privacidad</a> | 
+                    <a href="#" class="hover:text-white transition">Términos de Servicio</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle mr-2"></i>
+            <span id="toastMessage">Mensaje enviado con éxito</span>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Smooth scroll to section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.scrollIntoView({ behavior: 'smooth' });
+            // Close mobile menu if open
+            document.getElementById('mobileMenu').classList.add('hidden');
+        }
+
+        // Handle form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            showToast('Mensaje enviado con éxito. Te contactaremos pronto.');
+            event.target.reset();
+        }
+
+        // Handle newsletter subscription
+        function handleNewsletter(event) {
+            event.preventDefault();
+            showToast('¡Suscripción exitosa! Gracias por unirte a nuestro newsletter.');
+            event.target.reset();
+        }
+
+        // Download brochure
+        function downloadBrochure() {
+            showToast('Descargando brochure...');
+            // In a real application, this would trigger an actual download
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            
+            toast.classList.remove('translate-x-full');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+            }, 3000);
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
